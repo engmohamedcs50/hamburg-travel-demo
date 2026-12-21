@@ -533,6 +533,10 @@ html:not(.anim-ready) [data-reveal]{opacity:1;transform:none}
   .header-actions .btn-sm{display:none}
   body.nav-open{overflow:hidden}
   .hero{padding-block:calc(var(--head-h) + var(--demo-h) + 30px) 84px}
+  .hero-media img{object-position:26% 42%}
+  .hero-veil{background:
+    radial-gradient(95% 40% at 50% 24%,rgba(5,14,28,.78),transparent 72%),
+    linear-gradient(180deg,rgba(5,14,28,.86) 0%,rgba(5,14,28,.42) 34%,rgba(5,14,28,.74) 70%,rgba(5,14,28,.96) 100%)}
   .hero-scroll{display:none}
   .hero-trust{gap:18px 26px;padding:14px 18px}
   .sec-head-row{align-items:flex-start;flex-direction:column;gap:20px}
