@@ -132,7 +132,9 @@ html.demo-closed{--demo-h:0px}
 .nav a:hover{color:#fff}
 .nav a:hover::after,.nav a.is-active::after{width:100%}
 .header-actions{display:flex;align-items:center;gap:14px;flex:none}
-.header-phone{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.86);font-size:.9rem;font-weight:500}
+.header-phone{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.86);font-size:.9rem;font-weight:500;cursor:default}
+.hp-text{display:flex;flex-direction:column;line-height:1.18}
+.hp-text small{font-size:.6rem;font-weight:500;color:rgba(255,255,255,.66);letter-spacing:.01em}
 .header-phone svg{width:16px;height:16px;fill:currentColor;opacity:.8}
 .header-phone:hover{color:#fff}
 .menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);position:relative}
@@ -396,7 +398,7 @@ html:not(.anim-ready) [data-reveal]{opacity:1;transform:none}
 .booking-direct{padding-top:22px;border-top:1px solid var(--line-dark)}
 .booking-direct p{font-size:.82rem;color:rgba(255,255,255,.55);margin:0 0 4px}
 .booking-phone{font-family:var(--font-display);font-weight:800;font-size:1.5rem;color:#fff;direction:ltr;display:inline-block}
-.booking-phone:hover{color:var(--red-soft)}
+
 .book-form{
   background:#fff;color:var(--ink);border-radius:var(--r-xl);padding:clamp(22px,3vw,34px);
   box-shadow:0 40px 80px -50px rgba(0,0,0,.8);
@@ -453,6 +455,9 @@ html:not(.anim-ready) [data-reveal]{opacity:1;transform:none}
 .cc-ico svg{width:20px;height:20px;fill:currentColor}
 .cc-label{font-size:.76rem;color:var(--muted)}
 .cc-value{font-weight:600;font-size:.94rem;color:var(--navy-900);word-break:break-word}
+.cc-note{font-size:.7rem;line-height:1.5;color:var(--muted);margin-top:2px}
+.contact-card.is-static{cursor:default}
+.contact-card.is-static:hover{transform:none;border-color:var(--line);box-shadow:none}
 .location-card{display:grid;grid-template-columns:1.1fr .9fr;gap:0;border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden}
 .loc-copy{padding:clamp(24px,3.4vw,44px)}
 .loc-copy h3{font-size:1.35rem;margin-bottom:10px}
