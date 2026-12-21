@@ -155,6 +155,11 @@ html.demo-closed{--demo-h:0px}
   color:#fff;overflow:hidden;isolation:isolate;
 }
 .hero-media{position:absolute;inset:0;z-index:-3}
+@media (min-width:721px){
+  /* keep the Kaaba clear of the centred lockup so the logo sits on the photo, not on a dark block */
+  .hero-media{transform:scale(1.55) translateX(-17%) translateY(4%);transform-origin:50% 50%}
+}
+
 .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
 .hero-veil{
   position:absolute;inset:0;z-index:-2;
