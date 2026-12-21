@@ -76,7 +76,7 @@
   onScroll();
 
   /* ---------- booking form (works with or without GSAP) ---------- */
-  var WA_NUMBER = '201005447782';
+  var WA_NUMBER = '201000000000'; // demo number — switch to 201005447782 when the company takes the site over
   var DRAFT_KEY = 'hamburg_demo_booking_v1';
 
   function initForm() {
