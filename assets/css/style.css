@@ -580,6 +580,8 @@ html:not(.anim-ready) [data-reveal]{opacity:1;transform:none}
   .acc-panel-in{padding-inline-start:4px}
   .footer-bottom{flex-direction:column;gap:8px}
   .fab-wa{width:50px;height:50px;inset-block-end:16px;inset-inline-end:16px}
+  /* clearance so the last contact card never sits under the floating WhatsApp button */
+  .contact{padding-bottom:calc(var(--sec-y) + 76px)}
   .success-actions{flex-direction:column}
   .success-actions .btn{width:100%}
   .about-points span{min-width:48px}
