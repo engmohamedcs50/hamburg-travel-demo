@@ -654,7 +654,7 @@ html:not(.anim-ready) [data-reveal]{opacity:1;transform:none}
 /* ---------- in-page demo toast (nothing leaves the page) ---------- */
 .demo-toast{
   position:fixed;z-index:70;inset-block-end:24px;left:50%;right:auto;transform:translate(-50%,14px);
-  max-width:min(520px,calc(100vw - 32px));padding:14px 20px;border-radius:16px;
+  width:max-content;max-width:min(520px,calc(100vw - 32px));padding:14px 20px;border-radius:16px;
   background:rgba(10,21,38,.95);color:#fff;font-size:.88rem;line-height:1.7;text-align:center;
   box-shadow:0 24px 50px -22px rgba(10,21,38,.75);backdrop-filter:blur(8px);
   opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease);
