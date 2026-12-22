@@ -431,6 +431,7 @@ html:not(.anim-ready) [data-reveal]{opacity:1;transform:none}
 }
 .success-ico{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:rgba(37,211,102,.12);color:#1DA851;margin:0 auto 16px}
 .success-ico svg{width:26px;height:26px}
+.book-success{scroll-margin-top:calc(var(--demo-h) + 110px)}
 .book-success h3{font-size:1.4rem;margin-bottom:8px}
 .book-success p{color:var(--muted);font-size:.92rem;margin-bottom:18px}
 .success-summary{
