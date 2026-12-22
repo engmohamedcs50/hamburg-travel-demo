@@ -96,12 +96,12 @@
           احجز استشارة مجانية
           <svg viewBox="0 0 24 24" aria-hidden="true" class="btn-ico"><path d="M14 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="btn btn-outline" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B1%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A9" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true" class="btn-ico"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a12 12 0 01-6.9-6c-.5-.9-.7-1.7-.5-2.4.1-.5.7-1.1 1-1.3.3-.2.6-.1.8 0l1 1.6c.1.3 0 .5-.1.7l-.5.6c-.1.2-.2.4 0 .7.6 1 1.5 1.9 2.6 2.5.3.1.5.1.7-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.9c.2.1.3.4.2.6z"/></svg>
-          كلّمنا على واتساب
-        </a>
+        <button class="btn btn-outline" type="button" data-demo-scroll="#booking" data-demo-note="النسخة دي تجريبية — مفيش شات واتساب بيفتح. ابعت طلبك من الفورم، وفي الموقع الحقيقي الطلب بيوصل الشركة على واتساب وإيميل.">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="btn-ico"><path d="M20.5 11.7a8.4 8.4 0 01-12.4 7.4L3.5 20.5l1.4-4.5A8.4 8.4 0 1120.5 11.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          اتكلم مع فريق الحجز
+        </button>
       </div>
-      <p class="hero-note"><span class="hn-long">نسخة تجريبية للعرض: أرقام الواتساب والتليفون هنا تجريبية ومش بتوصل لخط الشركة.</span><span class="hn-short">أرقام تجريبية — مش خط الشركة</span></p>
+      <p class="hero-note"><span class="hn-long">نسخة تجريبية للعرض: الأرقام معروضة للشكل، والفورم بيشتغل جوه الصفحة بس — مفيش أي بيانات بتتبعت لأي مكان.</span><span class="hn-short">نسخة تجريبية — مفيش بيانات بتتبعت</span></p>
 
       <ul class="hero-trust">
         <li><strong>1983</strong><span>سنة التأسيس</span></li>
@@ -464,7 +464,7 @@
         <div class="booking-direct" data-reveal>
           <p>رقم الشركة</p>
           <span class="booking-phone" dir="ltr">0100 544 7782</span>
-          <span class="demo-note">الرقم الحقيقي معروض للشكل فقط، والضغط عليه لا يتصل. الفورم بيفتح محادثة واتساب على رقم تجريبي للعرض — مش خط الشركة.</span>
+          <span class="demo-note">الرقم الحقيقي معروض للشكل فقط، والضغط عليه لا يتصل. الطلب من الفورم بيفضل جوه الصفحة في النسخة دي.</span>
         </div>
       </div>
 
@@ -538,16 +538,16 @@
           <span class="btn-label">ابعت الطلب</span>
           <span class="btn-spin" aria-hidden="true"></span>
         </button>
-        <p class="form-note">الموقع نسخة تجريبية: البيانات مش بتتخزن على أي سيرفر، والطلب بيتحول لرسالة واتساب على <strong>رقم تجريبي</strong> — مش على خط الشركة. مفيش أي حجز حقيقي بيتم من هنا.</p>
+        <p class="form-note">الموقع نسخة تجريبية: البيانات مش بتتبعت لأي مكان — لا سيرفر، ولا واتساب، ولا إيميل. في الموقع الحقيقي الطلب بيوصل الشركة على واتساب وإيميل، ومفيش أي حجز بيتم من هنا.</p>
       </form>
 
       <div class="book-success" id="bookSuccess" hidden>
         <span class="success-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <h3>طلبك جاهز</h3>
-        <p>راجع التفاصيل، وبعدها ابعت الطلب على واتساب بضغطة واحدة. خد بالك: الرقم تجريبي، فمفيش حجز حقيقي بيتم من الصفحة دي.</p>
+        <p class="success-echo" id="successEcho"></p>
+        <p>دي نسخة تجريبية، فالطلب مش بيتبعت لأي مكان — مفيش واتساب ولا إيميل بيفتح، ومفيش حجز حقيقي بيتم. في الموقع الحقيقي نفس الطلب بيوصل الشركة على واتساب وإيميل.</p>
         <pre class="success-summary" id="successSummary"></pre>
         <div class="success-actions">
-          <a class="btn btn-primary" id="waSend" href="#" target="_blank" rel="noopener">ابعت على واتساب</a>
           <button class="btn btn-outline" type="button" id="copyReq">انسخ الطلب</button>
           <button class="btn btn-ghost" type="button" id="editReq">تعديل الطلب</button>
         </div>
@@ -593,7 +593,7 @@
       <header class="sec-head">
         <p class="sec-kicker" data-reveal>تواصل معنا</p>
         <h2 class="sec-title" data-reveal>احنا قريبين منك</h2>
-        <p class="sec-note" data-reveal>الرقم الحقيقي معروض للشكل فقط، والضغط عليه لا يتصل. الواتساب والفورم بيروحوا على رقم تجريبي للعرض — مش خط الشركة.</p>
+        <p class="sec-note" data-reveal>الرقم الحقيقي معروض للشكل فقط، والضغط عليه لا يتصل. التليفون والواتساب بيشتغلوا في النسخة النهائية بس؛ الإيميل وإنستجرام تحت قنوات الشركة المنشورة.</p>
       </header>
       <div class="contact-grid">
         <div class="contact-card is-static" data-reveal>
@@ -601,10 +601,11 @@
           <span class="cc-label">تليفون</span><span class="cc-value" dir="ltr">0100 544 7782</span>
           <span class="cc-note">الرقم الحقيقي معروض للشكل فقط، والضغط عليه لا يتصل</span>
         </div>
-        <a class="contact-card" href="https://wa.me/201000000000" target="_blank" rel="noopener" data-reveal>
+        <div class="contact-card is-static" data-reveal>
           <span class="cc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a12 12 0 01-6.9-6c-.5-.9-.7-1.7-.5-2.4.1-.5.7-1.1 1-1.3.3-.2.6-.1.8 0l1 1.6c.1.3 0 .5-.1.7l-.5.6c-.1.2-.2.4 0 .7.6 1 1.5 1.9 2.6 2.5.3.1.5.1.7-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.9c.2.1.3.4.2.6z"/></svg></span>
-          <span class="cc-label">واتساب</span><span class="cc-value">رقم تجريبي للعرض</span><span class="cc-note">المحادثة بتفتح على رقم تجريبي — مش خط الشركة</span>
-        </a>
+          <span class="cc-label">واتساب</span><span class="cc-value" dir="ltr">0100 544 7782</span>
+          <span class="cc-note">شات الواتساب بيشتغل في النسخة النهائية — النسخة دي تجريبية ومفيش شات بيفتح</span>
+        </div>
         <a class="contact-card" href="mailto:info@hamburgtravel-eg.com" data-reveal>
           <span class="cc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
           <span class="cc-label">إيميل</span><span class="cc-value" dir="ltr">info@hamburgtravel-eg.com</span>
@@ -664,9 +665,11 @@
   </div>
 </footer>
 
-<a class="fab-wa" href="https://wa.me/201000000000" target="_blank" rel="noopener" aria-label="واتساب — رقم تجريبي للعرض">
+<button class="fab-wa" type="button" id="fabWa" data-demo-scroll="#booking" data-demo-note="زرار الواتساب في النسخة دي للشكل بس — مفيش شات بيفتح. ابعت طلبك من الفورم تحت." aria-label="واتساب — نسخة تجريبية، مفيش شات بيفتح">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a12 12 0 01-6.9-6c-.5-.9-.7-1.7-.5-2.4.1-.5.7-1.1 1-1.3.3-.2.6-.1.8 0l1 1.6c.1.3 0 .5-.1.7l-.5.6c-.1.2-.2.4 0 .7.6 1 1.5 1.9 2.6 2.5.3.1.5.1.7-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.9c.2.1.3.4.2.6z"/></svg>
-</a>
+</button>
+
+<div class="demo-toast" id="demoToast" role="status" aria-live="polite" hidden></div>
 
 <script src="assets/js/gsap.min.js"></script>
 <script src="assets/js/ScrollTrigger.min.js"></script>

@@ -76,14 +76,42 @@
   onScroll();
 
   /* ---------- booking form (works with or without GSAP) ---------- */
-  var WA_NUMBER = '201000000000'; // demo number — switch to 201005447782 when the company takes the site over
   var DRAFT_KEY = 'hamburg_demo_booking_v1';
+
+  /* ---------- demo-only actions: nothing leaves the page ---------- */
+  var toastEl = doc.getElementById('demoToast');
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    requestAnimationFrame(function () { toastEl.classList.add('is-on'); });
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('is-on');
+      setTimeout(function () { toastEl.hidden = true; }, 320);
+    }, 5200);
+  }
+
+  function initDemoActions() {
+    doc.querySelectorAll('[data-demo-note]').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        var target = el.getAttribute('data-demo-scroll');
+        if (target) {
+          var t = doc.querySelector(target);
+          if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        }
+        showToast(el.getAttribute('data-demo-note'));
+      });
+    });
+  }
 
   function initForm() {
     var form = doc.getElementById('bookForm');
     var success = doc.getElementById('bookSuccess');
     var summaryEl = doc.getElementById('successSummary');
-    var waLink = doc.getElementById('waSend');
+    var echoEl = doc.getElementById('successEcho');
     var copyBtn = doc.getElementById('copyReq');
     var editBtn = doc.getElementById('editReq');
     var submitBtn = doc.getElementById('submitBtn');
@@ -175,7 +203,17 @@
       }
       var text = buildSummary();
       if (summaryEl) summaryEl.textContent = text;
-      if (waLink) waLink.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
+      if (echoEl) {
+        var nm = fields.name.value.trim().split(' ')[0];
+        var parts = ['يا ' + nm + '، طلبك اتسجل على الصفحة دي'];
+        if (fields.pkg.value) parts.push('للبرنامج: ' + fields.pkg.value);
+        if (fields.month.value) parts.push('لشهر ' + fields.month.value);
+        if (fields.count.value) {
+          var n = fields.count.value.trim();
+          parts.push(n === '1' ? 'لمسافر واحد' : 'لـ' + n + ' مسافرين');
+        }
+        echoEl.textContent = parts.join(' — ') + '.';
+      }
 
       if (submitBtn) submitBtn.classList.add('is-loading');
       setTimeout(function () {
@@ -303,6 +341,7 @@
     });
   }
 
+  initDemoActions();
   initForm();
   initAccordions();
   initFilters();

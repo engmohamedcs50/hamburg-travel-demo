@@ -438,6 +438,7 @@ html:not(.anim-ready) [data-reveal]{opacity:1;transform:none}
   font-family:var(--font-body);font-size:.86rem;line-height:1.9;white-space:pre-wrap;color:var(--navy-800);
   border:1px solid rgba(30,52,96,.1);
 }
+.success-echo{font-weight:700;color:var(--navy-900);margin-bottom:10px}
 .success-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 
 /* ---------- FAQ ---------- */
@@ -501,7 +502,7 @@ html:not(.anim-ready) [data-reveal]{opacity:1;transform:none}
 /* ---------- FAB ---------- */
 .fab-wa{
   position:fixed;z-index:60;inset-block-end:22px;inset-inline-end:22px;
-  width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  width:54px;height:54px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
   background:#25D366;color:#fff;box-shadow:0 16px 30px -12px rgba(37,211,102,.7);
   transition:transform .4s var(--ease),box-shadow .4s;
 }
@@ -649,3 +650,14 @@ html:not(.anim-ready) [data-reveal]{opacity:1;transform:none}
   .nav a{padding:13px 12px}
   .nav{padding:12px}
 }
+
+/* ---------- in-page demo toast (nothing leaves the page) ---------- */
+.demo-toast{
+  position:fixed;z-index:70;inset-block-end:24px;inset-inline-start:50%;transform:translate(-50%,14px);
+  max-width:min(520px,calc(100vw - 32px));padding:14px 20px;border-radius:16px;
+  background:rgba(10,21,38,.95);color:#fff;font-size:.88rem;line-height:1.7;text-align:center;
+  box-shadow:0 24px 50px -22px rgba(10,21,38,.75);backdrop-filter:blur(8px);
+  opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease);
+}
+.demo-toast.is-on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:720px){.demo-toast{inset-block-end:84px;font-size:.82rem;padding:12px 16px}}
