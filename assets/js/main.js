@@ -355,7 +355,6 @@
   }
 
   gsap.registerPlugin(ScrollTrigger);
-  if (window.SplitText) gsap.registerPlugin(SplitText);
 
   html.classList.add('anim-ready');
 
@@ -557,7 +556,7 @@
       var P = { x: pr.left - lr.left + pr.width / 2, y: pr.top - lr.top + pr.height / 2 };
 
       /* the leg between two stops bows toward the pictures, like a flight leg */
-      var bow = Math.max(10, Math.min(26, Math.abs(cs[1].y - cs[0].y) * .16));
+      var bow = Math.max(7, Math.min(15, Math.abs(cs[1].y - cs[0].y) * .1));
       var rp = [];
       cs.forEach(function (c, i) {
         rp.push(c);
@@ -565,8 +564,8 @@
       });
 
       var last = cs[cs.length - 1];
-      var drop = Math.max(60, H * .13);
-      var ctrl = { x: (last.x + P.x) / 2 + (last.x - P.x) * .18, y: Math.max(last.y, P.y) + drop };
+      var drop = Math.max(40, H * .09);
+      var ctrl = { x: (last.x + P.x) / 2, y: Math.min(H - 16, Math.max(last.y, P.y) + drop) };
       var routeD = smooth(rp);
       var flightD = 'M' + last.x.toFixed(1) + ' ' + last.y.toFixed(1) +
         ' Q' + ctrl.x.toFixed(1) + ' ' + ctrl.y.toFixed(1) + ' ' + P.x.toFixed(1) + ' ' + P.y.toFixed(1);
@@ -676,14 +675,6 @@
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
     els.forEach(function (el) { rio.observe(el); });
   })();
-
-  /* hero title word reveal (Arabic: words only) */
-  if (window.SplitText && !reduce) {
-    try {
-      var split = new SplitText('.hero-title', { type: 'words' });
-      gsap.from(split.words, { yPercent: 60, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08, delay: .45 });
-    } catch (e) { /* keep plain text */ }
-  }
 
   /* ---------- active nav ---------- */
   var navLinks = Array.prototype.slice.call(doc.querySelectorAll('.nav a'));
