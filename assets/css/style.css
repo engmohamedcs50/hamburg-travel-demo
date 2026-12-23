@@ -202,7 +202,7 @@ html.demo-closed{--demo-h:0px}
   border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 16px;background:rgba(255,255,255,.05);
 }
 .hero-title{
-  font-size:clamp(2.35rem,6.4vw,5rem);line-height:1.2;margin:0 0 18px;
+  font-size:clamp(2.35rem,6.4vw,5rem);line-height:1.38;margin:0 0 18px;
   letter-spacing:0;text-wrap:balance;
 }
 .hero-sub{max-width:60ch;font-size:clamp(1rem,1.35vw,1.14rem);color:rgba(255,255,255,.8);margin:0 0 30px}
@@ -657,7 +657,7 @@ html:not(.anim-ready) [data-reveal]{opacity:1;transform:none}
   .why-grid,.srv-grid,.pkg-grid,.contact-grid,.form-row{grid-template-columns:1fr}
   .form-row{gap:0}
   .hero-lockup{gap:8px}
-  .hero-title{font-size:clamp(2.2rem,9vw,3.2rem)}
+  .hero-title{font-size:clamp(2.05rem,8.4vw,3rem);line-height:1.52}
   .hero-cta{width:100%;flex-direction:column}
   .hero-cta .btn{width:100%}
   .hero-trust{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
