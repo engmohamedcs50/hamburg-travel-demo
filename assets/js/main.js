@@ -276,34 +276,6 @@
   if (path) { updatePath(); }
 
   /* ---------------------------------------------------------
-     Hero video: play only while it is on screen
-  --------------------------------------------------------- */
-  var video = $('#heroVideo');
-  var media = $('.hero-media');
-  if (video) {
-    video.muted = true;
-    var tryPlay = function () {
-      var p = video.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(function () { if (media) media.classList.add('no-video'); });
-      }
-    };
-    video.addEventListener('error', function () { if (media) media.classList.add('no-video'); });
-    if (!reduce) {
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) tryPlay();
-            else video.pause();
-          });
-        }, { threshold: 0.15 }).observe(video);
-      } else {
-        tryPlay();
-      }
-    }
-  }
-
-  /* ---------------------------------------------------------
      Floating WhatsApp: step out of the way over the footer
   --------------------------------------------------------- */
   var fab = $('#fabWa');
