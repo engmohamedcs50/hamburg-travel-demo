@@ -393,30 +393,31 @@
     var intro = gsap.timeline({ delay: .1 });
 
     if (heroMark) {
-      /* travel + a heavy decelerating ease reads as mass; the last two beats are
-         the settle after the weight lands, not a springy bounce */
+      /* the rise starts slow, carries through, then lands and settles: that
+         weighted in-out plus the short drop after it is what reads as mass,
+         rather than a fade or a springy bounce */
       intro.fromTo(heroMark,
-        { yPercent: 76, scale: .72, rotate: -9, opacity: 0, transformOrigin: '50% 85%' },
-        { yPercent: 0, scale: 1, rotate: 0, opacity: 1, duration: 1.12, ease: 'power4.out' }, 0)
-        .to(heroMark, { y: -8, duration: .22, ease: 'power2.out' }, .98)
-        .to(heroMark, { y: 0, duration: .52, ease: 'power3.inOut' }, 1.2)
-        .set(heroMark, { clearProps: 'transform' }, 1.74);
+        { yPercent: 92, scale: .7, rotate: -10, opacity: 0, transformOrigin: '50% 88%' },
+        { yPercent: 0, scale: 1, rotate: 0, opacity: 1, duration: 1.28, ease: 'power3.inOut' }, 0)
+        .to(heroMark, { y: -9, duration: .24, ease: 'power2.out' }, 1.16)
+        .to(heroMark, { y: 0, duration: .62, ease: 'power3.inOut' }, 1.4)
+        .set(heroMark, { clearProps: 'transform' }, 2.02);
     }
     if (heroBrand) {
       intro.fromTo(heroBrand,
-        { y: 36, opacity: 0, letterSpacing: '.09em' },
-        { y: 0, opacity: 1, letterSpacing: '0em', duration: 1, ease: 'power4.out' }, .26);
+        { y: 38, opacity: 0, letterSpacing: '.1em' },
+        { y: 0, opacity: 1, letterSpacing: '0em', duration: 1.05, ease: 'power3.out' }, .5);
     }
     if (heroBrandEn) {
       intro.fromTo(heroBrandEn,
-        { y: 10, opacity: 0, letterSpacing: '.95em' },
-        { y: 0, opacity: 1, letterSpacing: '.42em', duration: 1.15, ease: 'power4.out' }, .44);
+        { y: 12, opacity: 0, letterSpacing: '.95em' },
+        { y: 0, opacity: 1, letterSpacing: '.42em', duration: 1.1, ease: 'power3.out' }, .72);
     }
 
     gsap.from('.hero-eyebrow, .hero-sub, .hero-cta, .hero-trust', {
-      opacity: 0, y: 26, duration: .95, ease: 'power3.out', stagger: .09, delay: .62
+      opacity: 0, y: 26, duration: .95, ease: 'power3.out', stagger: .09, delay: .95
     });
-    gsap.from('.hero-title', { opacity: 0, y: 30, duration: 1.05, ease: 'power3.out', delay: .45 });
+    gsap.from('.hero-title', { opacity: 0, y: 30, duration: 1.05, ease: 'power3.out', delay: .78 });
   }
 
   /* ---------- hero scroll: logo zoom ---------- */
