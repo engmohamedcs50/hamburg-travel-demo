@@ -399,6 +399,7 @@
       intro.fromTo(heroMark,
         { yPercent: 92, scale: .7, rotate: -10, opacity: 0, transformOrigin: '50% 88%' },
         { yPercent: 0, scale: 1, rotate: 0, opacity: 1, duration: 1.28, ease: 'power3.inOut' }, 0)
+        .fromTo(heroMark, { opacity: 0 }, { opacity: 1, duration: .42, ease: 'power1.out' }, 0)
         .to(heroMark, { y: -9, duration: .24, ease: 'power2.out' }, 1.16)
         .to(heroMark, { y: 0, duration: .62, ease: 'power3.inOut' }, 1.4)
         .set(heroMark, { clearProps: 'transform' }, 2.02);
@@ -463,6 +464,7 @@
     var NS = 'http://www.w3.org/2000/svg';
     var svg = null, plane = null, route = null, flight = null, tl = null;
     var L1 = 0, L2 = 1, total = 1, marks = [], done = [];
+    var ROUTE_SHARE = .68;
     var state = { p: 0 };
     var ready = false;
 
@@ -501,15 +503,16 @@
 
     function paint(p) {
       if (!ready || !route || !flight || !plane) return;
-      var len = p * total;
-      var r = Math.min(len, L1);
-      var f = Math.max(0, Math.min(1, (len - L1) / L2));
+      /* the stops own most of the scroll; the flight is the last stretch */
+      var rp = Math.min(1, p / ROUTE_SHARE);
+      var fp = Math.max(0, (p - ROUTE_SHARE) / (1 - ROUTE_SHARE));
+      var r = L1 * rp;
       route.style.strokeDashoffset = (L1 - r).toFixed(1);
-      flight.style.strokeDashoffset = (L2 * (1 - f)).toFixed(1);
+      flight.style.strokeDashoffset = (L2 * (1 - fp)).toFixed(1);
 
       var pt, ang;
-      if (len <= L1) { pt = route.getPointAtLength(r); ang = angleAt(route, r, L1); }
-      else { pt = flight.getPointAtLength(len - L1); ang = angleAt(flight, len - L1, L2); }
+      if (fp <= 0) { pt = route.getPointAtLength(r); ang = angleAt(route, r, L1); }
+      else { pt = flight.getPointAtLength(L2 * fp); ang = angleAt(flight, L2 * fp, L2); }
       plane.style.transform = 'translate(' + pt.x.toFixed(1) + 'px,' + pt.y.toFixed(1) + 'px) rotate(' + ang.toFixed(2) + 'deg)';
       plane.style.opacity = p > .004 ? '1' : '0';
 
@@ -601,7 +604,7 @@
           var d = (pt.x - c.x) * (pt.x - c.x) + (pt.y - c.y) * (pt.y - c.y);
           if (d < bestD) { bestD = d; best = len; }
         }
-        return best / total;
+        return (best / L1) * ROUTE_SHARE;
       });
       done = rows.map(function () { return false; });
 
