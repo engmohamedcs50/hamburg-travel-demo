@@ -389,7 +389,7 @@ html:not(.anim-ready) [data-reveal]{opacity:1;transform:none}
 /* the route line and the plane, built in JS */
 .proc-svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
 .proc-plane{
-  position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;
+  position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;
   z-index:4;opacity:0;pointer-events:none;will-change:transform;
 }
 .proc-plane svg{width:100%;height:100%;fill:var(--red);filter:drop-shadow(0 7px 12px rgba(226,36,41,.4))}
@@ -408,13 +408,13 @@ html:not(.anim-ready) [data-reveal]{opacity:1;transform:none}
   font-size:.66rem;font-weight:600;color:#fff;
   background:rgba(5,14,28,.6);backdrop-filter:blur(6px);border-radius:999px;padding:4px 10px;
 }
-.pf-1{inset-inline-start:0;top:0;width:37%;aspect-ratio:4/5}
-.pf-2{inset-inline-end:0;top:13%;width:29%;aspect-ratio:3/4}
-.pf-3{inset-inline-start:7%;top:32%;width:54%;aspect-ratio:4/3}
+.pf-1{inset-inline-start:0;top:0;width:34%;aspect-ratio:4/5}
+.pf-2{inset-inline-end:0;top:9%;width:28%;aspect-ratio:3/4}
+.pf-3{inset-inline-start:10%;top:54%;width:56%;aspect-ratio:4/3}
 /* the landing marker sits in the clear strip under the pictures, where the
    plane comes to rest at the end of the route */
 .proc-pad{
-  position:absolute;left:24%;bottom:2%;width:76px;height:76px;margin:0 0 0 -38px;
+  position:absolute;left:30%;bottom:3%;width:80px;height:80px;margin:0 0 0 -40px;
   border-radius:50%;border:1px dashed rgba(226,36,41,.42);z-index:0;
 }
 .proc-pad::after{content:"";position:absolute;inset:27px;border-radius:50%;background:rgba(226,36,41,.14)}
@@ -683,7 +683,7 @@ html:not(.anim-ready) [data-reveal]{opacity:1;transform:none}
   .proc-body p{font-size:.88rem;max-width:none}
   .proc-steps::before{inset-block:33px 33px;inset-inline-start:33px}
   .proc-art{min-height:300px;margin-top:30px}
-  .proc-plane{width:28px;height:28px;margin:-14px 0 0 -14px}
+  .proc-plane{width:30px;height:30px;margin:-15px 0 0 -15px}
   .proc-pad{width:62px;height:62px;margin:-31px 0 0 -31px}
   .proc-pad::after{inset:22px}
   .proc-frame figcaption{font-size:.6rem;padding:3px 8px}
