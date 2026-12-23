@@ -123,8 +123,8 @@ html.demo-closed{--demo-h:0px}
 .brand{display:flex;align-items:center;gap:12px;flex:none;color:#fff}
 .brand-mark{width:38px;height:30px;color:var(--red);display:block;flex:none}
 .brand-mark svg{width:100%;height:100%}
-.brand-text{display:flex;flex-direction:column;line-height:1.1}
-.brand-ar{font-family:var(--font-display);font-weight:800;font-size:1.02rem;letter-spacing:0}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-ar{font-family:var(--font-display);font-weight:700;font-size:1.16rem;letter-spacing:0}
 .brand-en{font-size:.56rem;letter-spacing:.28em;opacity:.72;margin-top:3px;font-weight:500}
 .nav{display:flex;align-items:center;gap:clamp(14px,2vw,30px);margin-inline:auto}
 .nav a{
