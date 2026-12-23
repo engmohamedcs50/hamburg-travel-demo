@@ -386,13 +386,38 @@
     });
   });
 
-  /* ---------- hero intro ---------- */
+  /* ---------- hero intro: the mark lifts into place, with weight ---------- */
   if (!reduce) {
-    gsap.from('.hero-mark, .hero-brand, .hero-brand-en', { opacity: 0, y: 18, duration: .9, ease: 'power3.out', stagger: .08, delay: .1 });
+    var heroMark = doc.querySelector('.hero-mark');
+    var heroBrand = doc.querySelector('.hero-brand');
+    var heroBrandEn = doc.querySelector('.hero-brand-en');
+    var intro = gsap.timeline({ delay: .1 });
+
+    if (heroMark) {
+      /* travel + a heavy decelerating ease reads as mass; the last two beats are
+         the settle after the weight lands, not a springy bounce */
+      intro.fromTo(heroMark,
+        { yPercent: 76, scale: .72, rotate: -9, opacity: 0, transformOrigin: '50% 85%' },
+        { yPercent: 0, scale: 1, rotate: 0, opacity: 1, duration: 1.12, ease: 'power4.out' }, 0)
+        .to(heroMark, { y: -8, duration: .22, ease: 'power2.out' }, .98)
+        .to(heroMark, { y: 0, duration: .52, ease: 'power3.inOut' }, 1.2)
+        .set(heroMark, { clearProps: 'transform' }, 1.74);
+    }
+    if (heroBrand) {
+      intro.fromTo(heroBrand,
+        { y: 36, opacity: 0, letterSpacing: '.09em' },
+        { y: 0, opacity: 1, letterSpacing: '0em', duration: 1, ease: 'power4.out' }, .26);
+    }
+    if (heroBrandEn) {
+      intro.fromTo(heroBrandEn,
+        { y: 10, opacity: 0, letterSpacing: '.95em' },
+        { y: 0, opacity: 1, letterSpacing: '.42em', duration: 1.15, ease: 'power4.out' }, .44);
+    }
+
     gsap.from('.hero-eyebrow, .hero-sub, .hero-cta, .hero-trust', {
-      opacity: 0, y: 26, duration: .9, ease: 'power3.out', stagger: .09, delay: .25
+      opacity: 0, y: 26, duration: .95, ease: 'power3.out', stagger: .09, delay: .62
     });
-    gsap.from('.hero-title', { opacity: 0, y: 30, duration: 1.05, ease: 'power3.out', delay: .18 });
+    gsap.from('.hero-title', { opacity: 0, y: 30, duration: 1.05, ease: 'power3.out', delay: .45 });
   }
 
   /* ---------- hero scroll: logo zoom ---------- */
@@ -416,6 +441,205 @@
       .to('.hero-media img', { scale: 1.12, ease: 'none', duration: 1 }, 0)
       .to('.hero-veil', { opacity: .92, ease: 'none', duration: 1 }, 0);
   }
+
+  /* ---------- process: the flight route, drawn by the scroll ---------- */
+  var rebuildProcess = null;
+  (function initProcess() {
+    var section = doc.querySelector('.process');
+    if (!section) return;
+    var layout = doc.getElementById('procLayout');
+    var steps = doc.getElementById('procSteps');
+    var art = doc.getElementById('procArt');
+    var pad = doc.getElementById('procPad');
+    if (!layout || !steps || !art || !pad) return;
+
+    var rows = Array.prototype.slice.call(steps.children).filter(function (el) {
+      return el.nodeType === 1 && el.classList.contains('proc-step');
+    });
+    var nodes = rows.map(function (li) { return li.querySelector('.proc-node'); });
+    var rings = rows.map(function (li) { return li.querySelector('.proc-ring'); });
+    if (rows.length < 2 || nodes.indexOf(null) !== -1) return;
+
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = null, plane = null, route = null, flight = null, tl = null;
+    var L1 = 0, L2 = 1, total = 1, marks = [], done = [];
+    var state = { p: 0 };
+    var ready = false;
+
+    function mk(name, attrs) {
+      var el = doc.createElementNS(NS, name);
+      for (var k in attrs) el.setAttribute(k, attrs[k]);
+      return el;
+    }
+
+    /* catmull-rom through the points, emitted as cubic beziers */
+    function smooth(pts) {
+      var d = 'M' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+      for (var i = 0; i < pts.length - 1; i++) {
+        var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        d += ' C' + (p1.x + (p2.x - p0.x) / 6).toFixed(1) + ' ' + (p1.y + (p2.y - p0.y) / 6).toFixed(1) +
+          ' ' + (p2.x - (p3.x - p1.x) / 6).toFixed(1) + ' ' + (p2.y - (p3.y - p1.y) / 6).toFixed(1) +
+          ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+      }
+      return d;
+    }
+
+    /* node centre in layout space; the reveal tween parks the row 26px lower,
+       so take that offset back out or the route misses the circles */
+    function centerOf(node, origin) {
+      var r = node.getBoundingClientRect();
+      var li = node.parentElement;
+      var dy = li ? (parseFloat(gsap.getProperty(li, 'y')) || 0) : 0;
+      return { x: r.left - origin.left + r.width / 2, y: r.top - origin.top + r.height / 2 - dy };
+    }
+
+    function angleAt(path, len, max) {
+      var a = path.getPointAtLength(Math.max(0, len - 2));
+      var b = path.getPointAtLength(Math.min(max, len + 2));
+      return Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 90;
+    }
+
+    function paint(p) {
+      if (!ready || !route || !flight || !plane) return;
+      var len = p * total;
+      var r = Math.min(len, L1);
+      var f = Math.max(0, Math.min(1, (len - L1) / L2));
+      route.style.strokeDashoffset = (L1 - r).toFixed(1);
+      flight.style.strokeDashoffset = (L2 * (1 - f)).toFixed(1);
+
+      var pt, ang;
+      if (len <= L1) { pt = route.getPointAtLength(r); ang = angleAt(route, r, L1); }
+      else { pt = flight.getPointAtLength(len - L1); ang = angleAt(flight, len - L1, L2); }
+      plane.style.transform = 'translate(' + pt.x.toFixed(1) + 'px,' + pt.y.toFixed(1) + 'px) rotate(' + ang.toFixed(2) + 'deg)';
+      plane.style.opacity = p > .004 ? '1' : '0';
+
+      for (var i = 0; i < rows.length; i++) {
+        var hit = p >= marks[i] - .0005;
+        if (hit === done[i]) continue;
+        done[i] = hit;
+        rows[i].classList.toggle('is-done', hit);
+        if (hit && rings[i]) {
+          gsap.fromTo(rings[i], { opacity: .75, scale: .82 }, { opacity: 0, scale: 1.75, duration: .95, ease: 'power2.out', overwrite: true });
+        } else if (rings[i]) {
+          gsap.set(rings[i], { opacity: 0 });
+        }
+      }
+      section.classList.toggle('proc-arrived', p > .985);
+    }
+
+    function destroy() {
+      if (tl) { if (tl.scrollTrigger) tl.scrollTrigger.kill(); tl.kill(); tl = null; }
+      if (svg && svg.parentNode) svg.parentNode.removeChild(svg);
+      if (plane && plane.parentNode) plane.parentNode.removeChild(plane);
+      svg = plane = route = flight = null;
+      rows.forEach(function (li) { li.classList.remove('is-done'); });
+      section.classList.remove('proc-ready', 'proc-arrived');
+      ready = false;
+    }
+
+    function build() {
+      destroy();
+      var lr = layout.getBoundingClientRect();
+      var W = Math.round(lr.width), H = Math.round(lr.height);
+      if (W < 80 || H < 80) return;
+
+      svg = mk('svg', { 'class': 'proc-svg', 'aria-hidden': 'true', viewBox: '0 0 ' + W + ' ' + H, preserveAspectRatio: 'none' });
+      var defs = mk('defs', {});
+      var grad = mk('linearGradient', { id: 'procGrad', gradientUnits: 'userSpaceOnUse', x1: '0', y1: '0', x2: '0', y2: H });
+      grad.appendChild(mk('stop', { offset: '0', 'stop-color': '#E22429' }));
+      grad.appendChild(mk('stop', { offset: '1', 'stop-color': '#1E3460' }));
+      defs.appendChild(grad);
+      svg.appendChild(defs);
+      layout.appendChild(svg);
+
+      var cs = nodes.map(function (n) { return centerOf(n, lr); });
+      var pr = pad.getBoundingClientRect();
+      var P = { x: pr.left - lr.left + pr.width / 2, y: pr.top - lr.top + pr.height / 2 };
+
+      /* the leg between two stops bows toward the pictures, like a flight leg */
+      var bow = Math.max(10, Math.min(26, Math.abs(cs[1].y - cs[0].y) * .16));
+      var rp = [];
+      cs.forEach(function (c, i) {
+        rp.push(c);
+        if (i < cs.length - 1) rp.push({ x: c.x - bow, y: (c.y + cs[i + 1].y) / 2 });
+      });
+
+      var last = cs[cs.length - 1];
+      var drop = Math.max(60, H * .13);
+      var ctrl = { x: (last.x + P.x) / 2 + (last.x - P.x) * .18, y: Math.max(last.y, P.y) + drop };
+      var routeD = smooth(rp);
+      var flightD = 'M' + last.x.toFixed(1) + ' ' + last.y.toFixed(1) +
+        ' Q' + ctrl.x.toFixed(1) + ' ' + ctrl.y.toFixed(1) + ' ' + P.x.toFixed(1) + ' ' + P.y.toFixed(1);
+
+      /* the whole route stays visible as a faint dotted plan ahead of the plane */
+      svg.appendChild(mk('path', {
+        d: routeD + ' ' + flightD, fill: 'none', stroke: 'rgba(226,36,41,.22)',
+        'stroke-width': 2, 'stroke-dasharray': '2 9', 'stroke-linecap': 'round'
+      }));
+
+      route = mk('path', { d: routeD, fill: 'none', stroke: 'url(#procGrad)', 'stroke-width': 2.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      flight = mk('path', { d: flightD, fill: 'none', stroke: 'url(#procGrad)', 'stroke-width': 2.6, 'stroke-linecap': 'round' });
+      svg.appendChild(route);
+      svg.appendChild(flight);
+
+      L1 = route.getTotalLength();
+      L2 = flight.getTotalLength() || 1;
+      total = L1 + L2;
+      if (!isFinite(total) || total < 20) { destroy(); return; }
+
+      route.style.strokeDasharray = L1 + ' ' + L1;
+      route.style.strokeDashoffset = L1;
+      flight.style.strokeDasharray = L2 + ' ' + L2;
+      flight.style.strokeDashoffset = L2;
+
+      /* where each stop sits along the route, found on the curve itself */
+      marks = cs.map(function (c) {
+        var best = 0, bestD = Infinity;
+        for (var i = 0; i <= 240; i++) {
+          var len = L1 * i / 240;
+          var pt = route.getPointAtLength(len);
+          var d = (pt.x - c.x) * (pt.x - c.x) + (pt.y - c.y) * (pt.y - c.y);
+          if (d < bestD) { bestD = d; best = len; }
+        }
+        return best / total;
+      });
+      done = rows.map(function () { return false; });
+
+      plane = doc.createElement('div');
+      plane.className = 'proc-plane';
+      plane.setAttribute('aria-hidden', 'true');
+      plane.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>';
+      layout.appendChild(plane);
+
+      ready = true;
+      section.classList.add('proc-ready');
+
+      if (reduce) {
+        state.p = 1;
+        paint(1);
+        return;
+      }
+
+      state.p = 0;
+      paint(0);
+      tl = gsap.timeline({
+        scrollTrigger: { trigger: section, start: 'top 74%', end: 'bottom 92%', scrub: .6 }
+      });
+      tl.to(state, { p: 1, duration: 1, ease: 'none', onUpdate: function () { paint(state.p); } });
+    }
+
+    rebuildProcess = build;
+    build();
+
+    var rt = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () {
+        build();
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      }, 220);
+    });
+  })();
 
   /* ---------- marquee ---------- */
   var track = doc.getElementById('marqueeTrack');
@@ -457,7 +681,7 @@
   if (window.SplitText && !reduce) {
     try {
       var split = new SplitText('.hero-title', { type: 'words' });
-      gsap.from(split.words, { yPercent: 60, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08, delay: .2 });
+      gsap.from(split.words, { yPercent: 60, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08, delay: .45 });
     } catch (e) { /* keep plain text */ }
   }
 
@@ -477,5 +701,8 @@
   }
 
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
-  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () {
+    if (rebuildProcess) rebuildProcess();
+    ScrollTrigger.refresh();
+  });
 })();

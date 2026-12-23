@@ -14,6 +14,7 @@
 <meta property="og:image" content="assets/img/hero.webp">
 <meta property="og:locale" content="ar_EG">
 <link rel="preload" href="assets/fonts/almarai-b7efdc84.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/arefruqaa-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/hero.webp" as="image">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -343,19 +344,67 @@
     </div>
   </section>
 
-  <!-- ============ JOURNEY ============ -->
-  <section class="section journey">
+  <!-- ============ PROCESS / JOURNEY (flight path) ============ -->
+  <section class="section process" id="journey">
     <div class="wrap">
       <header class="sec-head">
         <p class="sec-kicker" data-reveal>خطوات الحجز</p>
         <h2 class="sec-title" data-reveal>رحلتك في أربع خطوات</h2>
+        <p class="sec-lead" data-reveal>من أول مكالمة لحد رجوعك بالسلامة — إحنا ماسكين كل خطوة معاك.</p>
       </header>
-      <ol class="steps">
-        <li class="step" data-reveal><span class="step-num">01</span><h3>اختار البرنامج</h3><p>شوف الباقات، وحدد الميزانية والموعد المناسبين ليك.</p></li>
-        <li class="step" data-reveal><span class="step-num">02</span><h3>ابعت بياناتك</h3><p>املأ الفورم أو كلّمنا على واتساب، وهنرجع لك بالتفاصيل والأسعار.</p></li>
-        <li class="step" data-reveal><span class="step-num">03</span><h3>نجهّز الأوراق</h3><p>التأشيرة والطيران والإقامة — إحنا بنخلص كل الإجراءات.</p></li>
-        <li class="step" data-reveal><span class="step-num">04</span><h3>تسافر مطمّن</h3><p>مشرف معاك من المطار لحد رجوعك بالسلامة.</p></li>
-      </ol>
+
+      <div class="proc-layout" id="procLayout">
+        <ol class="proc-steps" id="procSteps">
+          <li class="proc-step" data-reveal>
+            <span class="proc-node" aria-hidden="true"><b>01</b><span class="proc-ring"></span></span>
+            <div class="proc-body">
+              <h3>اختار البرنامج</h3>
+              <p>شوف الباقات، وحدد الميزانية والموعد المناسبين ليك.</p>
+              <span class="proc-tag">عليك</span>
+            </div>
+          </li>
+          <li class="proc-step" data-reveal>
+            <span class="proc-node" aria-hidden="true"><b>02</b><span class="proc-ring"></span></span>
+            <div class="proc-body">
+              <h3>ابعت بياناتك</h3>
+              <p>املأ الفورم أو كلّمنا على واتساب، وهنرجع لك بالتفاصيل والأسعار.</p>
+              <span class="proc-tag">عليك</span>
+            </div>
+          </li>
+          <li class="proc-step" data-reveal>
+            <span class="proc-node" aria-hidden="true"><b>03</b><span class="proc-ring"></span></span>
+            <div class="proc-body">
+              <h3>نجهّز الأوراق</h3>
+              <p>التأشيرة والطيران والإقامة — إحنا بنخلص كل الإجراءات.</p>
+              <span class="proc-tag">علينا</span>
+            </div>
+          </li>
+          <li class="proc-step" data-reveal>
+            <span class="proc-node" aria-hidden="true"><b>04</b><span class="proc-ring"></span></span>
+            <div class="proc-body">
+              <h3>تسافر مطمّن</h3>
+              <p>مشرف معاك من المطار لحد رجوعك بالسلامة.</p>
+              <span class="proc-tag">علينا</span>
+            </div>
+          </li>
+        </ol>
+
+        <div class="proc-art" id="procArt">
+          <span class="proc-pad" id="procPad" aria-hidden="true"></span>
+          <figure class="proc-frame pf-1">
+            <img src="assets/img/hero.webp" alt="الطواف حول الكعبة المشرفة في المسجد الحرام ليلاً" width="900" height="675" loading="lazy" decoding="async">
+            <figcaption>مكة المكرمة</figcaption>
+          </figure>
+          <figure class="proc-frame pf-2">
+            <img src="assets/img/pkg-madinah.webp" alt="ساحة المسجد النبوي في المدينة المنورة ليلاً" width="900" height="675" loading="lazy" decoding="async">
+            <figcaption>المدينة المنورة</figcaption>
+          </figure>
+          <figure class="proc-frame pf-3">
+            <img src="assets/img/pkg-hajj.webp" alt="الكعبة المشرفة من أعلى" width="900" height="675" loading="lazy" decoding="async">
+            <figcaption>الكعبة المشرفة</figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </section>
 
