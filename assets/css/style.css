@@ -138,7 +138,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* ============================================================
    HERO
    ============================================================ */
-.hero{background:var(--cream);padding-top:clamp(30px,4.6vh,60px);position:relative}
+.hero{background:var(--cream);padding-top:clamp(30px,4.6vh,60px);padding-bottom:26px;position:relative}
 .hero-copy{max-width:960px;text-align:center;margin-inline:auto}
 .hero-chip{
   display:inline-flex;align-items:center;gap:8px;font-family:var(--font-ui);font-size:12.8px;font-weight:700;
@@ -172,7 +172,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 
 .quickbar{
-  position:absolute;inset-inline:0;bottom:clamp(18px,3.4vh,34px);margin-inline:auto;
+  position:absolute;left:50%;transform:translateX(-50%);bottom:calc(clamp(18px,3.4vh,34px) + 26px);
   width:min(1020px,calc(100% - 2*var(--pad)));
   display:flex;align-items:stretch;gap:0;background:#fff;border-radius:20px;
   box-shadow:0 26px 60px -28px rgba(10,21,38,.55),0 2px 0 rgba(255,255,255,.6) inset;
@@ -295,11 +295,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 .dial-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .dial-track{fill:none;stroke:rgba(255,255,255,.18);stroke-width:.34}
-.dial-comet{
-  fill:none;stroke:var(--red);stroke-width:.55;stroke-linecap:round;
-  stroke-dasharray:16 254;animation:comet 18s linear infinite;
-}
-@keyframes comet{to{stroke-dashoffset:-270.2}}
 .dial-orbit{
   fill:none;stroke:rgba(255,255,255,.3);stroke-width:.28;
   stroke-dasharray:.7 2.4;stroke-linecap:round;
@@ -455,7 +450,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .book-done p{color:var(--muted);font-size:14.5px}
 
 .side-card{background:var(--navy-800);color:#fff;border-radius:var(--r-lg);padding:clamp(22px,2.6vw,30px)}
-.side-title{font-family:var(--font-display);font-size:22px;margin-bottom:18px}
+.side-title{font-family:var(--font-ui);font-weight:800;font-size:18px;letter-spacing:-.01em;margin-bottom:16px}
 .side-row{display:flex;align-items:center;gap:13px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}
 .side-row:first-of-type{border-top:0}
 .sr-ico{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none}
@@ -531,11 +526,18 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 @media (max-width:760px){
   body{font-size:16px}
-  .hero{padding-top:34px}
-  .hero-media{height:clamp(320px,44vh,380px);margin-top:24px}
+  .hero{padding-top:22px;padding-bottom:20px}
+  .hero-chip{font-size:11.5px;padding:6px 12px;gap:6px;line-height:1.5}
+  .hero-title{margin-top:12px}
+  .hero-sub{margin-top:10px;font-size:14.5px;line-height:1.75}
+  .hero-cta{margin-top:16px;gap:8px;flex-wrap:nowrap}
+  .hero-cta .btn{font-size:14px;padding:12px 14px;flex:1 1 0}
+  .hero-cta .btn-ico{width:15px;height:15px}
+  .hero-media{height:clamp(170px,26vh,230px);margin-top:16px}
   .quickbar{
-    left:10px;right:10px;bottom:10px;width:auto;margin:0;
-    display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:10px;border-radius:16px;
+    position:static;transform:none;left:auto;bottom:auto;
+    width:calc(100% - 2*var(--pad));margin:10px auto 0;
+    display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:10px;border-radius:16px;
   }
   .qb-field{padding:6px 8px;border-inline-start:0;border-bottom:1px solid var(--line)}
   .qb-field:nth-child(1),.qb-field:nth-child(2){border-bottom:1px solid var(--line)}
@@ -570,7 +572,6 @@ ul,ol{margin:0;padding:0;list-style:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}
   .preloader{display:none}
-  .dial-comet{animation:none;stroke-dasharray:none;opacity:.35}
   .js-ready [data-reveal]{opacity:1;transform:none}
   .hero-chip,.hero-title,.hero-sub,.hero-cta{animation:none;opacity:1;transform:none}
 }

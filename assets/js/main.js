@@ -315,12 +315,25 @@
     new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) { overFooter = entry.isIntersecting; syncFab(); });
     }, { threshold: 0.1 }).observe(footer);
-    if (hero) {
-      /* the hero carries its own WhatsApp button: keep the corner clear there */
+    /* the hero, the dial and the booking block each carry their own call to action:
+       the floating button steps aside there so it never sits on their copy */
+    var busy = [hero, $('#services'), $('#booking')].filter(Boolean);
+    var busyHits = new Map();
+    var syncBusy = function () {
+      var any = false;
+      busyHits.forEach(function (v) { if (v) any = true; });
+      overHero = any;
+      syncFab();
+    };
+    busy.forEach(function (section) {
+      busyHits.set(section, false);
       new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) { overHero = entry.intersectionRatio > 0.35; syncFab(); });
-      }, { threshold: [0, 0.35, 0.7] }).observe(hero);
-    }
+        entries.forEach(function (entry) {
+          busyHits.set(section, entry.intersectionRatio > 0.18);
+          syncBusy();
+        });
+      }, { threshold: [0, 0.18, 0.5] }).observe(section);
+    });
   }
 
   /* ---------------------------------------------------------
