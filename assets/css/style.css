@@ -615,3 +615,40 @@ ul,ol{margin:0;padding:0;list-style:none}
   .js-ready [data-reveal]{opacity:1;transform:none}
   .hero-chip,.hero-title,.hero-sub,.hero-cta{animation:none;opacity:1;transform:none}
 }
+
+/* ============================================================
+   JOURNEY — horizontal track on wide screens (the vertical
+   timeline left half the page empty on a desktop)
+   ============================================================ */
+@media (min-width:1000px){
+  .path{
+    max-width:none;padding-right:0;padding-top:74px;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:clamp(18px,2.6vw,40px);
+  }
+  .path-line{top:0;bottom:auto;left:0;right:0;width:auto;height:74px}
+  .path-base,.path-live{
+    top:calc(50% - 7px);bottom:auto;left:0;right:0;width:auto;height:14px;margin:0;
+    background-size:15px 100%;background-repeat:repeat-x;background-position:center;
+  }
+  .path-live{clip-path:inset(0 0 0 calc(100% - var(--p)))}
+  .path-plane{
+    top:50%;left:auto;right:clamp(13px,var(--p),calc(100% - 13px));
+    transform:translate(50%,-50%);transition:right .1s linear;
+  }
+  .path-plane svg{transform:rotate(180deg)}
+  .steps{display:contents}
+  .step{padding-block:0}
+  .step::before{top:-44px;right:0;left:auto}
+  .step-body{max-width:none}
+  .step p{max-width:34ch}
+}
+
+/* the form's submit is the same action as the hero and the bar — one colour */
+.book-form .btn-primary{background:var(--red);box-shadow:0 14px 30px -16px rgba(226,36,41,.75)}
+.book-form .btn-primary:hover{background:var(--red-700)}
+
+/* the contact card sat at the top of a tall column with cream under it */
+@media (min-width:900px){
+  .book-inner{align-items:end}
+}
